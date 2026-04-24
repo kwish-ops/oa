@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 - OA 办公自动化系统{% endblock %}
+{% block header_title %}仪表盘 - 概览{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-primary-oa">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-label">员工总数</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-warning-oa">
+                <i class="bi bi-file-earmark-clock"></i>
+            </div>
+            <div class="stat-value">{{ pending_approvals }}</div>
+            <div class="stat-label">待审批流程</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-success-oa">
+                <i class="bi bi-list-check"></i>
+            </div>
+            <div class="stat-value">{{ my_tasks_todo }}</div>
+            <div class="stat-label">待办任务</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-danger-oa">
+                <i class="bi bi-chat-square-text"></i>
+            </div>
+            <div class="stat-value">{{ unread_messages }}</div>
+            <div class="stat-label">未读消息</div>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3"><i class="bi bi-lightning"></i> 快捷操作</h5>
+<div class="row mb-4">
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/approval/processinstance/add/" class="quick-action-btn">
+            <i class="bi bi-plus-circle"></i>
+            <span>发起审批</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/hr/leave/add/" class="quick-action-btn">
+            <i class="bi bi-calendar-x"></i>
+            <span>请假申请</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/finance/reimbursement/add/" class="quick-action-btn">
+            <i class="bi bi-receipt"></i>
+            <span>费用报销</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/collaboration/worklog/add/" class="quick-action-btn">
+            <i class="bi bi-journal-text"></i>
+            <span>写日志</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/collaboration/task/add/" class="quick-action-btn">
+            <i class="bi bi-list-task"></i>
+            <span>创建任务</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/documents/document/add/" class="quick-action-btn">
+            <i class="bi bi-cloud-upload"></i>
+            <span>上传文档</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/finance/loan/add/" class="quick-action-btn">
+            <i class="bi bi-cash-stack"></i>
+            <span>借款申请</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/admin_office/meeting/add/" class="quick-action-btn">
+            <i class="bi bi-calendar-check"></i>
+            <span>预约会议</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/admin_office/supplyrequest/" class="quick-action-btn">
+            <i class="bi bi-box-seam"></i>
+            <span>物品领用</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/finance/vehiclerequest/add/" class="quick-action-btn">
+            <i class="bi bi-car-front"></i>
+            <span>用车申请</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/hr/schedule/" class="quick-action-btn">
+            <i class="bi bi-calendar3"></i>
+            <span>排班查看</span>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mb-3">
+        <a href="/admin/admin_office/announcement/add/" class="quick-action-btn">
+            <i class="bi bi-megaphone"></i>
+            <span>发布公告</span>
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="oa-card">
+            <div class="card-header">
+                <h5><i class="bi bi-clock-history"></i> 我的最近审批流程</h5>
+                <a href="/admin/approval/processinstance/" class="btn btn-sm btn-outline-primary">查看全部</a>
+            </div>
+            <div class="card-body">
+                {% if recent_processes %}
+                <table class="oa-table">
+                    <thead>
+                        <tr>
+                            <th>标题</th>
+                            <th>类型</th>
+                            <th>状态</th>
+                            <th>申请时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in recent_processes %}
+                        <tr>
+                            <td>{{ p.title }}</td>
+                            <td>{{ p.template.get_type_display }}</td>
+                            <td><span class="status-badge status-{{ p.status }}">{{ p.get_status_display }}</span></td>
+                            <td>{{ p.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted text-center my-4">暂无审批流程记录</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="oa-card">
+            <div class="card-header">
+                <h5><i class="bi bi-list-task"></i> 我的待办任务</h5>
+                <a href="/admin/collaboration/task/" class="btn btn-sm btn-outline-primary">查看全部</a>
+            </div>
+            <div class="card-body">
+                {% if recent_tasks %}
+                <table class="oa-table">
+                    <thead>
+                        <tr>
+                            <th>任务</th>
+                            <th>优先级</th>
+                            <th>进度</th>
+                            <th>截止日期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in recent_tasks %}
+                        <tr>
+                            <td>{{ t.title }}</td>
+                            <td>{{ t.get_priority_display }}</td>
+                            <td>
+                                <div class="progress" style="height:6px;">
+                                    <div class="progress-bar" style="width:{{ t.progress }}%"></div>
+                                </div>
+                            </td>
+                            <td>{{ t.due_date|default:"未设置" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted text-center my-4">暂无任务</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="oa-card">
+            <div class="card-header">
+                <h5><i class="bi bi-megaphone"></i> 公告通知</h5>
+                <a href="/admin/admin_office/announcement/" class="btn btn-sm btn-outline-primary">更多</a>
+            </div>
+            <div class="card-body">
+                {% if announcements %}
+                <div class="list-group list-group-flush">
+                    {% for a in announcements %}
+                    <a href="/admin/admin_office/announcement/{{ a.id }}/change/" class="list-group-item list-group-item-action px-0 py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-truncate">{{ a.title }}</span>
+                            <small class="text-muted ms-2">{{ a.publish_at|date:"m-d" }}</small>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center my-4">暂无公告</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="oa-card">
+            <div class="card-header">
+                <h5><i class="bi bi-bar-chart"></i> 数据统计</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <div class="fw-bold fs-4">{{ pending_approvals }}</div>
+                        <small class="text-muted">待审流程</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="fw-bold fs-4">{{ pending_leaves }}</div>
+                        <small class="text-muted">待审请假</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="fw-bold fs-4">{{ pending_reimbursements }}</div>
+                        <small class="text-muted">待审报销</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="fw-bold fs-4">{{ my_tasks_progress }}</div>
+                        <small class="text-muted">进行中任务</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="oa-card">
+            <div class="card-header">
+                <h5><i class="bi bi-folder2-open"></i> 最近文档</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_documents %}
+                <div class="list-group list-group-flush">
+                    {% for d in recent_documents %}
+                    <a href="/admin/documents/document/{{ d.id }}/change/" class="list-group-item list-group-item-action px-0 py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-truncate">
+                                <i class="bi bi-file-earmark me-1"></i>{{ d.title }}
+                            </span>
+                            <small class="text-muted ms-2">{{ d.created_at|date:"m-d" }}</small>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center my-4">暂无上传文档</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

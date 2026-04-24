@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OA 办公自动化系统{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --oa-primary: #409eff;
+            --oa-success: #67c23a;
+            --oa-warning: #e6a23c;
+            --oa-danger: #f56c6c;
+            --oa-info: #909399;
+            --sidebar-width: 250px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        .oa-sidebar {
+            position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh;
+            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            color: #fff; z-index: 1000; transition: all 0.3s;
+        }
+        .oa-sidebar .brand {
+            padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .oa-sidebar .brand h3 { font-size: 1.4rem; font-weight: 600; margin: 0; }
+        .oa-sidebar .brand p { font-size: 0.8rem; opacity: 0.7; margin: 5px 0 0; }
+        .oa-sidebar .nav-menu { padding: 15px 0; }
+        .oa-sidebar .nav-item {
+            padding: 12px 20px; display: flex; align-items: center; gap: 12px;
+            color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.2s; cursor: pointer;
+        }
+        .oa-sidebar .nav-item:hover, .oa-sidebar .nav-item.active {
+            background: rgba(255,255,255,0.1); color: #fff;
+        }
+        .oa-sidebar .nav-item i { font-size: 1.1rem; width: 20px; text-align: center; }
+        .oa-sidebar .nav-section {
+            padding: 10px 20px 5px; font-size: 0.75rem; text-transform: uppercase;
+            color: rgba(255,255,255,0.4); letter-spacing: 1px; margin-top: 10px;
+        }
+        .oa-main { margin-left: var(--sidebar-width); min-height: 100vh; }
+        .oa-header {
+            background: #fff; padding: 0 25px; height: 60px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100;
+        }
+        .oa-header .user-info { display: flex; align-items: center; gap: 10px; }
+        .oa-header .user-info img { width: 36px; height: 36px; border-radius: 50%; }
+        .oa-content { padding: 25px; }
+        .stat-card {
+            background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: transform 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-2px); }
+        .stat-card .stat-icon {
+            width: 50px; height: 50px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff;
+        }
+        .stat-card .stat-value { font-size: 2rem; font-weight: 700; margin: 10px 0 5px; }
+        .stat-card .stat-label { color: var(--oa-info); font-size: 0.9rem; }
+        .bg-primary-oa { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-success-oa { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .bg-warning-oa { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .bg-info-oa { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .bg-danger-oa { background: linear-gradient(135deg, #f5af19 0%, #f12711 100%); }
+        .oa-card {
+            background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            overflow: hidden; margin-bottom: 25px;
+        }
+        .oa-card .card-header {
+            padding: 18px 25px; border-bottom: 1px solid #ebeef5;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .oa-card .card-header h5 { margin: 0; font-weight: 600; }
+        .oa-card .card-body { padding: 20px 25px; }
+        .oa-table { width: 100%; border-collapse: collapse; }
+        .oa-table th {
+            background: #f5f7fa; padding: 12px 15px; text-align: left;
+            font-weight: 600; color: #606266; font-size: 0.9rem; border-bottom: 2px solid #ebeef5;
+        }
+        .oa-table td { padding: 12px 15px; border-bottom: 1px solid #ebeef5; font-size: 0.9rem; }
+        .oa-table tr:hover { background: #f5f7fa; }
+        .status-badge {
+            padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500;
+        }
+        .status-pending { background: #fdf6ec; color: #e6a23c; }
+        .status-approved { background: #f0f9eb; color: #67c23a; }
+        .status-rejected { background: #fef0f0; color: #f56c6c; }
+        .status-completed { background: #ecf5ff; color: #409eff; }
+        .status-active { background: #f0f9eb; color: #67c23a; }
+        .quick-action-btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; background: #fff; border-radius: 12px; text-decoration: none;
+            color: #606266; transition: all 0.2s; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .quick-action-btn:hover { transform: translateY(-3px); color: var(--oa-primary); text-decoration: none; }
+        .quick-action-btn i { font-size: 2rem; margin-bottom: 10px; color: var(--oa-primary); }
+        .quick-action-btn span { font-size: 0.85rem; }
+        .oa-badge {
+            position: absolute; top: -5px; right: -5px; background: #f56c6c; color: #fff;
+            border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        @media (max-width: 768px) {
+            .oa-sidebar { transform: translateX(-100%); }
+            .oa-sidebar.show { transform: translateX(0); }
+            .oa-main { margin-left: 0; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <aside class="oa-sidebar">
+        <div class="brand">
+            <h3><i class="bi bi-building"></i> OA 系统</h3>
+            <p>协同办公管理平台</p>
+        </div>
+        <nav class="nav-menu">
+            <div class="nav-section">首页</div>
+            <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> 仪表盘
+            </a>
+            <div class="nav-section">流程审批</div>
+            <a href="/admin/approval/processinstance/" class="nav-item">
+                <i class="bi bi-file-earmark-check"></i> 我的审批
+            </a>
+            <a href="/admin/approval/processtemplate/" class="nav-item">
+                <i class="bi bi-gear"></i> 流程模板
+            </a>
+            <div class="nav-section">行政办公</div>
+            <a href="/admin/admin_office/announcement/" class="nav-item">
+                <i class="bi bi-megaphone"></i> 公告通知
+            </a>
+            <a href="/admin/admin_office/meeting/" class="nav-item">
+                <i class="bi bi-calendar-check"></i> 会议管理
+            </a>
+            <a href="/admin/admin_office/officesupply/" class="nav-item">
+                <i class="bi bi-box-seam"></i> 办公用品
+            </a>
+            <a href="/admin/admin_office/asset/" class="nav-item">
+                <i class="bi bi-hdd-stack"></i> 资产登记
+            </a>
+            <a href="/admin/admin_office/archive/" class="nav-item">
+                <i class="bi bi-archive"></i> 档案管理
+            </a>
+            <div class="nav-section">人事管理</div>
+            <a href="/admin/hr/employee/" class="nav-item">
+                <i class="bi bi-people"></i> 员工档案
+            </a>
+            <a href="/admin/hr/leave/" class="nav-item">
+                <i class="bi bi-calendar-x"></i> 请假申请
+            </a>
+            <a href="/admin/hr/attendance/" class="nav-item">
+                <i class="bi bi-clock"></i> 考勤打卡
+            </a>
+            <a href="/admin/hr/performance/" class="nav-item">
+                <i class="bi bi-graph-up"></i> 绩效考核
+            </a>
+            <a href="/admin/hr/schedule/" class="nav-item">
+                <i class="bi bi-calendar3"></i> 排班管理
+            </a>
+            <div class="nav-section">协同沟通</div>
+            <a href="/admin/collaboration/task/" class="nav-item">
+                <i class="bi bi-list-task"></i> 任务管理
+            </a>
+            <a href="/admin/collaboration/worklog/" class="nav-item">
+                <i class="bi bi-journal-text"></i> 工作日志
+            </a>
+            <a href="/admin/collaboration/weeklyreport/" class="nav-item">
+                <i class="bi bi-clipboard-data"></i> 周报月报
+            </a>
+            <div class="nav-section">文件资料</div>
+            <a href="/admin/documents/document/" class="nav-item">
+                <i class="bi bi-folder2-open"></i> 文件库
+            </a>
+            <a href="/admin/documents/documentcategory/" class="nav-item">
+                <i class="bi bi-folder-symlink"></i> 文档分类
+            </a>
+            <div class="nav-section">财务行政</div>
+            <a href="/admin/finance/reimbursement/" class="nav-item">
+                <i class="bi bi-receipt"></i> 费用报销
+            </a>
+            <a href="/admin/finance/budget/" class="nav-item">
+                <i class="bi bi-wallet2"></i> 预算管理
+            </a>
+            <a href="/admin/finance/invoice/" class="nav-item">
+                <i class="bi bi-upc-scan"></i> 发票管理
+            </a>
+            <a href="/admin/finance/loan/" class="nav-item">
+                <i class="bi bi-cash-stack"></i> 借款申请
+            </a>
+            <a href="/admin/finance/vehicle/" class="nav-item">
+                <i class="bi bi-car-front"></i> 车辆管理
+            </a>
+            <a href="/admin/finance/dormitory/" class="nav-item">
+                <i class="bi bi-house-door"></i> 宿舍管理
+            </a>
+            <div class="nav-section">系统设置</div>
+            <a href="/admin/users/user/" class="nav-item">
+                <i class="bi bi-person-gear"></i> 用户管理
+            </a>
+            <a href="/admin/users/role/" class="nav-item">
+                <i class="bi bi-shield-lock"></i> 角色权限
+            </a>
+            <a href="/admin/organization/department/" class="nav-item">
+                <i class="bi bi-diagram-3"></i> 组织架构
+            </a>
+            <a href="/admin/organization/position/" class="nav-item">
+                <i class="bi bi-person-badge"></i> 岗位管理
+            </a>
+            <a href="/admin/users/operationlog/" class="nav-item">
+                <i class="bi bi-journal-bookmark"></i> 操作日志
+            </a>
+        </nav>
+    </aside>
+
+    <main class="oa-main">
+        <header class="oa-header">
+            <div>
+                <span class="text-muted">{% block header_title %}仪表盘{% endblock %}</span>
+            </div>
+            <div class="user-info">
+                <div class="position-relative">
+                    <i class="bi bi-bell" style="font-size:1.2rem;cursor:pointer;"></i>
+                    {% if unread_messages %}
+                    <span class="oa-badge">{{ unread_messages }}</span>
+                    {% endif %}
+                </div>
+                <span class="ms-2">{{ request.user.username }}</span>
+                <form action="/admin/logout/" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">
+                        <i class="bi bi-box-arrow-right"></i> 退出
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <div class="oa-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
