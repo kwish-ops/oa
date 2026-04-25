@@ -1,0 +1,1037 @@
+/* ==========================================================================
+   OA 系统 - 商务质感升级版
+   Professional Glassmorphism + Subtle Elevation
+   ========================================================================== */
+
+/* 字体 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* 主色调 - 专业商务蓝 */
+  --primary-blue: #2563eb;
+  --primary-indigo: #4f46e5;
+  --primary-slate: #1e293b;
+
+  /* 功能色 */
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+
+  /* 渐变 */
+  --gradient-header: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.9) 100%);
+
+  /* 玻璃态 */
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(148, 163, 184, 0.25);
+  --glass-shadow: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  /* 文字 */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* 边框 */
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* 动画 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* ==========================================================================
+   全局基础
+   ========================================================================== */
+body,
+.el-container,
+#container {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--text-primary) !important;
+  font-family: 'Noto Sans SC', 'DM Sans', -apple-system, sans-serif !important;
+  min-height: 100vh;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   表单页面容器
+   ========================================================================== */
+#content,
+.form-main,
+#content-main {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--glass-shadow) !important;
+  margin: var(--spacing-lg) !important;
+  padding: var(--spacing-xl) !important;
+}
+
+/* ==========================================================================
+   表单标题
+   ========================================================================== */
+.page-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  margin-bottom: var(--spacing-lg) !important;
+  padding-bottom: var(--spacing-md) !important;
+}
+
+.page-header .el-page-header__title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: var(--primary-slate) !important;
+}
+
+.page-header .el-page-header__content {
+  font-size: 1rem !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+.el-page-header__back {
+  color: var(--primary-blue) !important;
+  transition: var(--transition-normal) !important;
+}
+
+.el-page-header__back:hover {
+  color: var(--primary-indigo) !important;
+}
+
+/* ==========================================================================
+   Fieldset 表单分组
+   ========================================================================== */
+fieldset.module,
+.module.aligned {
+  background: rgba(248, 250, 252, 0.98) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  margin-bottom: var(--spacing-lg) !important;
+  padding: var(--spacing-lg) !important;
+  position: relative;
+}
+
+fieldset.module::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+fieldset.module h2 {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--primary-indigo) !important;
+  margin-bottom: var(--spacing-md) !important;
+  padding-bottom: var(--spacing-sm) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* ==========================================================================
+   表单字段行
+   ========================================================================== */
+.form-row,
+.fieldBox {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+  padding: var(--spacing-md) !important;
+  margin-bottom: var(--spacing-sm) !important;
+  border-radius: var(--radius-md) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid transparent !important;
+  transition: var(--transition-normal) !important;
+}
+
+.form-row:hover,
+.fieldBox:hover {
+  background: rgba(59, 130, 246, 0.04) !important;
+  border-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* ==========================================================================
+   表单标签
+   ========================================================================== */
+label,
+th label,
+.aligned label {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  min-width: 140px !important;
+  margin-right: var(--spacing-md) !important;
+  padding-top: 8px !important;
+}
+
+label.required::after {
+  content: '*';
+  color: var(--danger) !important;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Element UI 输入框
+   ========================================================================== */
+.el-input__inner,
+.el-input__wrapper,
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+textarea,
+select {
+  background: #fff !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.95rem !important;
+  padding: 10px 14px !important;
+  transition: var(--transition-normal) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+
+.el-input__inner:hover,
+.el-input__wrapper:hover,
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--primary-blue) !important;
+}
+
+.el-input__inner:focus,
+.el-input__wrapper:focus,
+.el-input.is-focus .el-input__wrapper,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary-blue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  outline: none !important;
+}
+
+/* ==========================================================================
+   Element UI 选择器
+   ========================================================================== */
+.el-select .el-input__inner,
+.el-select .el-input__wrapper {
+  background: #fff !important;
+}
+
+.el-select-dropdown {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--text-secondary) !important;
+  transition: var(--transition-fast) !important;
+}
+
+.el-select-dropdown__item:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: var(--primary-blue) !important;
+}
+
+.el-select-dropdown__item.selected {
+  background: rgba(59, 130, 246, 0.12) !important;
+  color: var(--primary-indigo) !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Element UI 日期选择器
+   ========================================================================== */
+.el-picker-panel {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+.el-date-picker__header-label {
+  color: var(--primary-slate) !important;
+  font-weight: 600 !important;
+}
+
+.el-date-table th {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+.el-date-table td.available:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+}
+
+.el-date-table td.current:not(.disabled) .el-date-table-cell__text {
+  background: var(--primary-blue) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Element UI 开关/复选框
+   ========================================================================== */
+.el-checkbox__input .el-checkbox__inner {
+  background: #fff !important;
+  border-color: var(--border-medium) !important;
+  border-radius: 4px !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: var(--primary-blue) !important;
+  border-color: var(--primary-blue) !important;
+}
+
+.el-checkbox__label {
+  color: var(--text-secondary) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--primary-blue) !important;
+}
+
+.el-switch .el-switch__core {
+  background: var(--border-medium) !important;
+  border-color: var(--border-medium) !important;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background: var(--primary-blue) !important;
+  border-color: var(--primary-blue) !important;
+}
+
+/* ==========================================================================
+   Element UI 单选按钮
+   ========================================================================== */
+.el-radio__input .el-radio__inner {
+  background: #fff !important;
+  border-color: var(--border-medium) !important;
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  background: #fff !important;
+  border-color: var(--primary-indigo) !important;
+}
+
+.el-radio__input.is-checked .el-radio__inner::after {
+  background: var(--primary-indigo) !important;
+}
+
+.el-radio__label {
+  color: var(--text-secondary) !important;
+}
+
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--primary-indigo) !important;
+}
+
+/* ==========================================================================
+   Element UI 按钮
+   ========================================================================== */
+.el-button {
+  font-weight: 500 !important;
+  border-radius: var(--radius-md) !important;
+  transition: var(--transition-normal) !important;
+}
+
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+}
+
+.el-button--primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.el-button--success {
+  background: var(--success) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25) !important;
+}
+
+.el-button--success:hover {
+  background: #047857 !important;
+  transform: translateY(-1px) !important;
+}
+
+.el-button--danger {
+  background: var(--danger) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25) !important;
+}
+
+.el-button--danger:hover {
+  background: #b91c1c !important;
+  transform: translateY(-1px) !important;
+}
+
+.el-button--warning {
+  background: var(--warning) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.el-button.is-plain {
+  background: #fff !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-secondary) !important;
+}
+
+.el-button.is-plain:hover {
+  border-color: var(--primary-blue) !important;
+  color: var(--primary-blue) !important;
+  background: rgba(59, 130, 246, 0.05) !important;
+}
+
+.el-button--text {
+  color: var(--primary-blue) !important;
+}
+
+.el-button--text:hover {
+  color: var(--primary-indigo) !important;
+}
+
+/* ==========================================================================
+   提交按钮行
+   ========================================================================== */
+.submit-row {
+  background: rgba(248, 250, 252, 0.98) !important;
+  border-top: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: var(--spacing-md) !important;
+  margin-top: var(--spacing-lg) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: var(--spacing-sm) !important;
+  position: sticky !important;
+  bottom: var(--spacing-md) !important;
+  z-index: 100 !important;
+}
+
+.submit-row::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-primary) !important;
+}
+
+/* ==========================================================================
+   帮助文本
+   ========================================================================== */
+.help,
+.help-text,
+p.help {
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+  margin-top: var(--spacing-xs) !important;
+  padding-left: var(--spacing-md) !important;
+}
+
+/* ==========================================================================
+   错误提示
+   ========================================================================== */
+.errornote,
+.errorlist li,
+.el-form-item__error {
+  background: rgba(220, 38, 38, 0.08) !important;
+  border: 1px solid rgba(220, 38, 38, 0.2) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--danger) !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  margin-top: var(--spacing-xs) !important;
+}
+
+/* ==========================================================================
+   Element UI 表格
+   ========================================================================== */
+.el-table {
+  background: #fff !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.el-table th.el-table__cell {
+  background: rgba(241, 245, 249, 0.95) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--border-light) !important;
+}
+
+.el-table td.el-table__cell {
+  background: #fff !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: rgba(59, 130, 246, 0.04) !important;
+}
+
+/* ==========================================================================
+   Element UI 分页
+   ========================================================================== */
+.el-pagination .el-pager li {
+  background: #fff !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-sm) !important;
+  margin: 0 2px !important;
+}
+
+.el-pagination .el-pager li:hover {
+  border-color: var(--primary-blue) !important;
+  color: var(--primary-blue) !important;
+}
+
+.el-pagination .el-pager li.is-active {
+  background: var(--primary-blue) !important;
+  border-color: var(--primary-blue) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================================
+   Element UI 对话框
+   ========================================================================== */
+.el-dialog {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15) !important;
+}
+
+.el-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.el-dialog__header {
+  background: rgba(241, 245, 249, 0.5) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.el-dialog__title {
+  color: var(--primary-slate) !important;
+  font-weight: 600 !important;
+}
+
+.el-dialog__body {
+  color: var(--text-primary) !important;
+}
+
+.el-dialog__footer {
+  background: rgba(248, 250, 252, 0.5) !important;
+  border-top: 1px solid var(--border-light) !important;
+}
+
+/* ==========================================================================
+   Element UI 标签
+   ========================================================================== */
+.el-tag {
+  border-radius: var(--radius-sm) !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  color: var(--primary-blue) !important;
+}
+
+.el-tag--success {
+  background: rgba(5, 150, 105, 0.1) !important;
+  border-color: rgba(5, 150, 105, 0.2) !important;
+  color: var(--success) !important;
+}
+
+.el-tag--danger {
+  background: rgba(220, 38, 38, 0.1) !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: var(--danger) !important;
+}
+
+.el-tag--warning {
+  background: rgba(217, 119, 6, 0.1) !important;
+  border-color: rgba(217, 119, 6, 0.2) !important;
+  color: var(--warning) !important;
+}
+
+/* ==========================================================================
+   Element UI 卡片
+   ========================================================================== */
+.el-card {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.el-card__header {
+  background: rgba(241, 245, 249, 0.5) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  color: var(--primary-slate) !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Element UI 进度条
+   ========================================================================== */
+.el-progress-bar__outer {
+  background: var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.el-progress-bar__inner {
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* ==========================================================================
+   Element UI 消息/通知
+   ========================================================================== */
+.el-message {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+.el-notification {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* ==========================================================================
+   Inline 表单组
+   ========================================================================== */
+.inline-group,
+.tabular.inline-related {
+  background: rgba(248, 250, 252, 0.5) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.inline-group h3 {
+  background: rgba(241, 245, 249, 0.5) !important;
+  color: var(--primary-indigo) !important;
+  font-weight: 600 !important;
+  padding: var(--spacing-md) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.tabular.inline-related th {
+  background: rgba(241, 245, 249, 0.95) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+}
+
+.tabular.inline-related td {
+  background: #fff !important;
+  border-color: var(--border-light) !important;
+}
+
+/* ==========================================================================
+   只读字段
+   ========================================================================== */
+.readonly {
+  background: rgba(241, 245, 249, 0.5) !important;
+  color: var(--text-secondary) !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+/* ==========================================================================
+   文件上传
+   ========================================================================== */
+.el-upload {
+  border: 1px dashed var(--border-medium) !important;
+  border-radius: var(--radius-lg) !important;
+  background: rgba(248, 250, 252, 0.5) !important;
+  transition: var(--transition-normal) !important;
+}
+
+.el-upload:hover {
+  border-color: var(--primary-blue) !important;
+  background: rgba(59, 130, 246, 0.05) !important;
+}
+
+/* ==========================================================================
+   过滤器侧边栏
+   ========================================================================== */
+#changelist-filter,
+.el-aside {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+  color: var(--primary-slate) !important;
+  font-weight: 600 !important;
+}
+
+#changelist-filter li a {
+  color: var(--text-secondary) !important;
+  transition: var(--transition-fast) !important;
+}
+
+#changelist-filter li a:hover,
+#changelist-filter li.selected a {
+  color: var(--primary-blue) !important;
+  background: rgba(59, 130, 246, 0.08) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ==========================================================================
+   对象工具栏
+   ========================================================================== */
+.object-tools {
+  display: flex !important;
+  gap: var(--spacing-sm) !important;
+  margin-bottom: var(--spacing-md) !important;
+}
+
+.object-tools li {
+  list-style: none !important;
+}
+
+/* ==========================================================================
+   自定义仪表盘样式
+   ========================================================================== */
+.oa-sidebar {
+  background: var(--gradient-header) !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+
+.oa-sidebar .brand h3 {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.oa-sidebar .brand p {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.oa-sidebar .nav-item {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: var(--transition-normal) !important;
+}
+
+.oa-sidebar .nav-item:hover,
+.oa-sidebar .nav-item.active {
+  background: rgba(59, 130, 246, 0.3) !important;
+  color: #fff !important;
+}
+
+.oa-sidebar .nav-section {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+}
+
+.oa-sidebar .nav-item i {
+  color: rgba(59, 130, 246, 0.8) !important;
+}
+
+.oa-header {
+  background: #fff !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+
+.oa-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-primary) !important;
+}
+
+.oa-header .user-info i {
+  color: var(--primary-blue) !important;
+}
+
+.oa-header .user-info span {
+  color: var(--text-primary) !important;
+}
+
+.stat-card {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: var(--transition-normal) !important;
+  position: relative;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+.stat-card .stat-icon {
+  border-radius: var(--radius-md) !important;
+}
+
+.stat-card .stat-icon::after {
+  display: none !important;
+}
+
+.stat-card .stat-value {
+  font-weight: 700 !important;
+  color: var(--primary-slate) !important;
+}
+
+.stat-card .stat-label {
+  color: var(--text-muted) !important;
+}
+
+.quick-action-btn {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: var(--transition-normal) !important;
+  position: relative;
+}
+
+.quick-action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  opacity: 0;
+  transition: opacity 0.3s !important;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--primary-blue) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+  color: var(--primary-blue) !important;
+}
+
+.quick-action-btn:hover::before {
+  opacity: 1 !important;
+}
+
+.quick-action-btn:hover i {
+  color: var(--primary-indigo) !important;
+}
+
+.quick-action-btn i {
+  color: var(--primary-blue) !important;
+  transition: var(--transition-normal) !important;
+}
+
+.oa-card {
+  background: #fff !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  position: relative;
+}
+
+.oa-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.oa-card .card-header {
+  background: rgba(241, 245, 249, 0.5) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.oa-card .card-header h5 {
+  color: var(--primary-slate) !important;
+  font-weight: 600 !important;
+}
+
+.oa-card .card-header h5 i {
+  color: var(--primary-blue) !important;
+}
+
+.oa-card .card-body {
+  background: #fff !important;
+}
+
+.oa-table th {
+  background: rgba(241, 245, 249, 0.95) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--border-light) !important;
+}
+
+.oa-table td {
+  border-bottom: 1px solid var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+
+.oa-table tr:hover td {
+  background: rgba(59, 130, 246, 0.04) !important;
+}
+
+.status-badge {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  padding: 4px 10px !important;
+}
+
+.status-pending {
+  background: rgba(217, 119, 6, 0.1) !important;
+  color: var(--warning) !important;
+  border: 1px solid rgba(217, 119, 6, 0.2) !important;
+}
+
+.status-approved {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: var(--success) !important;
+  border: 1px solid rgba(5, 150, 105, 0.2) !important;
+}
+
+.status-rejected {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: var(--danger) !important;
+  border: 1px solid rgba(220, 38, 38, 0.2) !important;
+}
+
+.status-completed,
+.status-active {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: var(--primary-blue) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.oa-badge {
+  background: var(--danger) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 0.65rem !important;
+  box-shadow: 0 1px 4px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* 渐变图标背景 */
+.bg-primary-oa { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.bg-success-oa { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+.bg-warning-oa { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+.bg-danger-oa { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+
+/* 进度条 */
+.progress {
+  background: var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.progress-bar {
+  background: var(--gradient-primary) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* ==========================================================================
+   滚动条
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--border-light) !important;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium) !important;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted) !important;
+}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 768px) {
+  .form-row,
+  .fieldBox {
+    flex-direction: column !important;
+  }
+
+  label {
+    min-width: 100% !important;
+    margin-bottom: var(--spacing-xs) !important;
+  }
+
+  .submit-row {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+}
+
+/* 移除动画 */
+.stat-card, .oa-card, .quick-action-btn {
+  animation: none !important;
+}
+
+body::before,
+body::after {
+  display: none !important;
+}
